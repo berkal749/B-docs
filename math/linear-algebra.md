@@ -32,6 +32,8 @@ Each concept builds on the previous ones.
 
 A **vector** is a list of numbers that represents a direction and a magnitude.
 
+![Vector addition (tip-to-tail)](assets/vector-addition.svg)
+
 In 2D, a vector has two components:
 
 \[
@@ -287,6 +289,8 @@ The result is the length of the other vector's projection (its shadow) along the
 
 ### Dot product as a projection
 
+![Dot product projection onto a unit direction](assets/dot-product-projection.svg)
+
 Think of shining a light straight down onto an arrow.
 
 The shadow tells us how much of that arrow points along the direction we're interested in.
@@ -400,6 +404,8 @@ The spaceship moves by 5 units right and 5 units up.
 The values \(x\) and \(y\) can also be fractions or negative numbers.
 
 ### Span
+
+![Span: independent vectors cover the plane, dependent vectors collapse to a line](assets/span-independence.svg)
 
 The **span** of a set of vectors is every vector you can create by taking their linear combinations.
 
@@ -538,6 +544,8 @@ M=
 This matrix rotates the plane 90 degrees counterclockwise.
 
 ### Matrix-vector multiplication
+
+![A 90° rotation matrix transforms basis vectors and a point](assets/matrix-rotation.svg)
 
 A matrix transforms a vector.
 
@@ -773,6 +781,8 @@ the determinant is:
 \]
 
 ### What does it tell us?
+
+![Determinant as area scaling](assets/determinant-area.svg)
 
 The determinant tells us how a transformation changes area.
 
@@ -1381,6 +1391,8 @@ The question is: will the camera settle, or will it move farther and farther awa
 
 ## 12. Eigenvectors
 
+![Eigenvectors keep their direction; other vectors rotate](assets/eigenvectors.svg)
+
 An **eigenvector** is a nonzero vector whose direction does not change when a matrix transforms it.
 
 The matrix can stretch it, shrink it, or reverse its direction, but it stays on the same line.
@@ -1560,6 +1572,8 @@ These are the special directions that the camera's update matrix does not rotate
 The size of the eigenvalues predicts what happens when a matrix is repeatedly applied.
 
 The key is the absolute value of each eigenvalue.
+
+![Eigenvalue magnitude controls stability over repeated frames](assets/eigenvalue-stability.svg)
 
 ### Case 1: All eigenvalues have absolute value below 1
 

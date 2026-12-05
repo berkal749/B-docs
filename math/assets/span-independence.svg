@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="380" viewBox="0 0 860 380" font-family="Inter,Arial,sans-serif">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+    <path d="M0,0 L0,6 L9,3 z" fill="context-stroke" />
+  </marker>
+  <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+    <path d="M0,0 L0,6 L9,3 z" fill="#2563eb" />
+  </marker>
+  <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+    <path d="M0,0 L0,6 L9,3 z" fill="#dc2626" />
+  </marker>
+  <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+    <path d="M0,0 L0,6 L9,3 z" fill="#16a34a" />
+  </marker>
+  <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+    <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed" />
+  </marker>
+  <marker id="arrowGray" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+    <path d="M0,0 L0,6 L9,3 z" fill="#6b7280" />
+  </marker>
+</defs>
+<rect width="100%" height="100%" fill="#fbfbfd"/>
+<text x="90" y="30" font-size="16" font-weight="700" fill="#111827">Independent: span = whole plane</text><g stroke="#e5e7eb" stroke-width="1">
+<line x1="20" y1="60" x2="20" y2="380"/>
+<line x1="20" y1="380" x2="340" y2="380"/>
+<line x1="60" y1="60" x2="60" y2="380"/>
+<line x1="20" y1="340" x2="340" y2="340"/>
+<line x1="100" y1="60" x2="100" y2="380"/>
+<line x1="20" y1="300" x2="340" y2="300"/>
+<line x1="140" y1="60" x2="140" y2="380"/>
+<line x1="20" y1="260" x2="340" y2="260"/>
+<line x1="180" y1="60" x2="180" y2="380"/>
+<line x1="20" y1="220" x2="340" y2="220"/>
+<line x1="220" y1="60" x2="220" y2="380"/>
+<line x1="20" y1="180" x2="340" y2="180"/>
+<line x1="260" y1="60" x2="260" y2="380"/>
+<line x1="20" y1="140" x2="340" y2="140"/>
+<line x1="300" y1="60" x2="300" y2="380"/>
+<line x1="20" y1="100" x2="340" y2="100"/>
+<line x1="340" y1="60" x2="340" y2="380"/>
+<line x1="20" y1="60" x2="340" y2="60"/>
+</g>
+<line x1="20" y1="220" x2="340" y2="220" stroke="#9ca3af" stroke-width="1.5"/>
+<line x1="180" y1="380" x2="180" y2="60" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="330" y="212" font-size="12" fill="#6b7280">x</text>
+<text x="188" y="74" font-size="12" fill="#6b7280">y</text>
+<text x="16" y="234" font-size="10" fill="#9ca3af">-4</text>
+<text x="186" y="384" font-size="10" fill="#9ca3af">-4</text>
+<text x="96" y="234" font-size="10" fill="#9ca3af">-2</text>
+<text x="186" y="304" font-size="10" fill="#9ca3af">-2</text>
+<text x="256" y="234" font-size="10" fill="#9ca3af">2</text>
+<text x="186" y="144" font-size="10" fill="#9ca3af">2</text>
+<text x="336" y="234" font-size="10" fill="#9ca3af">4</text>
+<text x="186" y="64" font-size="10" fill="#9ca3af">4</text>
+<circle cx="180" cy="220" r="2.5" fill="#374151"/><text x="185" y="234" font-size="11" fill="#374151">O</text><rect x="20" y="60" width="320" height="320" fill="#dbeafe" fill-opacity="0.25" stroke="none"/><line x1="180" y1="220" x2="220" y2="140" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/><text x="188.0" y="124.0" font-size="14" fill="#2563eb" font-weight="600">A=(1,2)</text><line x1="180" y1="220" x2="300" y2="180" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrowRed)"/><text x="268.0" y="208.0" font-size="14" fill="#dc2626" font-weight="600">B=(3,1)</text><line x1="180" y1="220" x2="260" y2="60" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrowBlue)"/><line x1="260" y1="60" x2="380" y2="20" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrowRed)"/><circle cx="380" cy="20" r="4" fill="#7c3aed"/><text x="386" y="14" font-size="13" fill="#7c3aed" font-weight="600">2A+B</text><text x="520" y="30" font-size="16" font-weight="700" fill="#111827">Dependent: span = a line</text><g stroke="#e5e7eb" stroke-width="1">
+<line x1="480" y1="60" x2="480" y2="380"/>
+<line x1="480" y1="380" x2="800" y2="380"/>
+<line x1="520" y1="60" x2="520" y2="380"/>
+<line x1="480" y1="340" x2="800" y2="340"/>
+<line x1="560" y1="60" x2="560" y2="380"/>
+<line x1="480" y1="300" x2="800" y2="300"/>
+<line x1="600" y1="60" x2="600" y2="380"/>
+<line x1="480" y1="260" x2="800" y2="260"/>
+<line x1="640" y1="60" x2="640" y2="380"/>
+<line x1="480" y1="220" x2="800" y2="220"/>
+<line x1="680" y1="60" x2="680" y2="380"/>
+<line x1="480" y1="180" x2="800" y2="180"/>
+<line x1="720" y1="60" x2="720" y2="380"/>
+<line x1="480" y1="140" x2="800" y2="140"/>
+<line x1="760" y1="60" x2="760" y2="380"/>
+<line x1="480" y1="100" x2="800" y2="100"/>
+<line x1="800" y1="60" x2="800" y2="380"/>
+<line x1="480" y1="60" x2="800" y2="60"/>
+</g>
+<line x1="480" y1="220" x2="800" y2="220" stroke="#9ca3af" stroke-width="1.5"/>
+<line x1="640" y1="380" x2="640" y2="60" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="790" y="212" font-size="12" fill="#6b7280">x</text>
+<text x="648" y="74" font-size="12" fill="#6b7280">y</text>
+<text x="476" y="234" font-size="10" fill="#9ca3af">-4</text>
+<text x="646" y="384" font-size="10" fill="#9ca3af">-4</text>
+<text x="556" y="234" font-size="10" fill="#9ca3af">-2</text>
+<text x="646" y="304" font-size="10" fill="#9ca3af">-2</text>
+<text x="716" y="234" font-size="10" fill="#9ca3af">2</text>
+<text x="646" y="144" font-size="10" fill="#9ca3af">2</text>
+<text x="796" y="234" font-size="10" fill="#9ca3af">4</text>
+<text x="646" y="64" font-size="10" fill="#9ca3af">4</text>
+<circle cx="640" cy="220" r="2.5" fill="#374151"/><text x="645" y="234" font-size="11" fill="#374151">O</text><line x1="560" y1="380" x2="800" y2="-100" stroke="#fde68a" stroke-width="10" stroke-linecap="round" opacity="0.8"/><line x1="560" y1="380" x2="800" y2="-100" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,4"/><line x1="640" y1="220" x2="680" y2="140" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/><text x="648.0" y="120.0" font-size="14" fill="#2563eb" font-weight="600">A=(1,2)</text><line x1="640" y1="220" x2="720" y2="60" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrowRed)"/><text x="688.0" y="52.0" font-size="14" fill="#dc2626" font-weight="600">B=(2,4)</text><text x="740.0" y="80.0" font-size="13" fill="#b45309" font-weight="600">span</text></svg>
