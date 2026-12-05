@@ -3,6 +3,8 @@
 **Topic:** Linear Algebra fundamentals (vectors, matrices, transformations, systems, eigenvalues)
 **Context:** Concepts explained through a 2D spaceship game (movement, aiming, thrusters, camera, docking, stability)
 
+> **Math rendering:** GitHub may not render all LaTeX expressions in this document. For correctly rendered equations (KaTeX), open [render.html](render.html) via a local web server (see [README](../README.md#viewing-math-notes)).
+
 ---
 
 # 1. The big idea
@@ -1854,7 +1856,20 @@ These concepts extend to 3D:
 
 ---
 
-# 21. Main takeaway
+# 21. Math rendering check
+
+These examples verify the math-rendering pipeline (inline `\( ... \)` and block `\[ ... \]`):
+
+Inline: \(v=(12,5)\)
+
+Block:
+\[
+\|v\|=\sqrt{12^2+5^2}=13
+\]
+
+---
+
+# 22. Main takeaway
 
 Linear algebra is not just a collection of formulas.
 
