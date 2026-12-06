@@ -3,7 +3,6 @@
 **Topic:** Linear Algebra fundamentals (vectors, matrices, transformations, systems, eigenvalues)
 **Context:** Concepts explained through a 2D spaceship game (movement, aiming, thrusters, camera, docking, stability)
 
-> **Math rendering:** GitHub may not render all LaTeX expressions in this document. For correctly rendered equations (KaTeX), open [render.html](render.html) via a local web server (see [README](../README.md#viewing-math-notes)).
 
 ---
 
@@ -38,15 +37,13 @@ A **vector** is a list of numbers that represents a direction and a magnitude.
 
 In 2D, a vector has two components:
 
-\[
-v=\begin{bmatrix}x\\y\end{bmatrix}
-\]
+> v=⎡ x ⎤
+>   ⎣ y ⎦
 
 For example:
 
-\[
-v=\begin{bmatrix}3\\4\end{bmatrix}
-\]
+> v=⎡ 3 ⎤
+>   ⎣ 4 ⎦
 
 This means:
 
@@ -64,15 +61,11 @@ A vector can represent:
 
 The **origin** is the center of the coordinate system:
 
-\[
-O=(0,0)
-\]
+> O = (0,0)
 
 If the spaceship is at:
 
-\[
-P=(2,1)
-\]
+> P = (2,1)
 
 it is 2 units right and 1 unit up from the origin.
 
@@ -82,27 +75,21 @@ To move an object, add its velocity to its position.
 
 Suppose:
 
-\[
-P=(2,1)
-\]
+> P = (2,1)
 
 and its velocity is:
 
-\[
-v=(3,4)
-\]
+> v = (3,4)
 
 After one time unit:
 
-\[
-P+v=(2+3,1+4)=(5,5)
-\]
+> P + v = (2+3, 1+4) = (5,5)
 
 After another time unit:
 
-\[
-(5,5)+(3,4)=(8,9)
-\]
+
+(5,5) + (3,4) = (8,9)
+
 
 **Important:** Vector addition is component-by-component.
 
@@ -112,22 +99,16 @@ The length of a vector tells us how large it is.
 
 Using Pythagoras:
 
-\[
-\|v\|=\sqrt{x^2+y^2}
-\]
+> ‖v‖ = √(x² + y²)
 
 For:
 
-\[
-v=(3,4)
-\]
+> v = (3,4)
 
 we get:
 
-\[
-\|v\|=\sqrt{3^2+4^2}
-=\sqrt{25}=5
-\]
+> ‖v‖ = √(3² + 4²)
+> =√25=5
 
 So the spaceship moves at 5 units per second.
 
@@ -135,11 +116,11 @@ So the spaceship moves at 5 units per second.
 
 A **scalar** is an ordinary number used to multiply a vector.
 
-\[
-2\begin{bmatrix}3\\4\end{bmatrix}
+
+2[3; 4]
 =
-\begin{bmatrix}6\\8\end{bmatrix}
-\]
+> ⎡ 6 ⎤
+> ⎣ 8 ⎦
 
 The vector becomes twice as long, but its direction stays the same.
 
@@ -155,39 +136,27 @@ It represents direction without carrying a particular distance or speed.
 
 To normalize a vector, divide it by its length:
 
-\[
-\hat{v}=\frac{v}{\|v\|}
-\]
+> v̂ = v / ‖v‖
 
 For:
 
-\[
-v=(12,5)
-\]
+> v = (12,5)
 
 its length is:
 
-\[
-\sqrt{12^2+5^2}=13
-\]
+> √(12² + 5²) = 13
 
 Therefore:
 
-\[
-\hat{v}=\left(\frac{12}{13},\frac{5}{13}\right)
-\]
+> v̂ = (12/13, 5/13)
 
 Approximately:
 
-\[
-\hat{v}=(0.92,0.38)
-\]
+> v̂ = (0.92, 0.38)
 
 If a bullet should travel at 26 units per second:
 
-\[
-v_{\text{bullet}}=26\hat{v}
-\]
+> vᵇᵘˡˡᵉᵗ = 26v̂
 
 The unit vector gives the direction; the scalar 26 gives the speed.
 
@@ -195,21 +164,17 @@ The unit vector gives the direction; the scalar 26 gives the speed.
 
 Suppose the spaceship is at:
 
-\[
-S=(2,1)
-\]
+> S = (2,1)
 
 and the enemy is at:
 
-\[
-E=(14,6)
-\]
+> E = (14,6)
 
 The vector from the spaceship to the enemy is:
 
-\[
-E-S=(14-2,6-1)=(12,5)
-\]
+
+E − S = (14−2, 6−1) = (12,5)
+
 
 **Remember:** To get the direction from point A to point B, subtract A from B.
 
@@ -221,35 +186,25 @@ The **dot product** takes two vectors and produces one number.
 
 For two 2D vectors:
 
-\[
-a=(a_x,a_y),\quad b=(b_x,b_y)
-\]
+> a=(aₓ,aᵧ), b=(bₓ,bᵧ)
 
 the dot product is:
 
-\[
-a\cdot b=a_xb_x+a_yb_y
-\]
+> a · b = aₓbₓ + aᵧbᵧ
 
 Example:
 
-\[
-a=(0.6,0.8)
-\]
 
-\[
-b=(12,5)
-\]
+a = (0.6,0.8)
+
+> b = (12,5)
 
 Then:
 
-\[
-a\cdot b=(0.6)(12)+(0.8)(5)
-\]
+> a · b = (0.6)(12) + (0.8)(5)
 
-\[
-=7.2+4=11.2
-\]
+= 7.2 + 4 = 11.2
+
 
 ### What does the result mean?
 
@@ -269,23 +224,17 @@ Why?
 
 The geometric formula is:
 
-\[
-a\cdot b=\|a\|\|b\|\cos(\theta)
-\]
+> a· b=‖a‖‖b‖cosθ
 
-Where \(\theta\) is the angle between the vectors.
+Where θ is the angle between the vectors.
 
 When the first vector is a unit vector:
 
-\[
-\|a\|=1
-\]
+> ‖a‖=1
 
 So:
 
-\[
-a\cdot b=\|b\|\cos(\theta)
-\]
+> a· b=‖b‖cosθ
 
 The result is the length of the other vector's projection (its shadow) along the unit vector.
 
@@ -307,21 +256,17 @@ Suppose the warning light should activate only for enemies within 60 degrees of 
 
 For two unit vectors:
 
-\[
-a\cdot b=\cos(\theta)
-\]
+> a· b=cosθ
 
 Since:
 
-\[
-\cos(60^\circ)=0.5
-\]
+
+cos(60^circ)=0.5
+
 
 the condition is:
 
-\[
-a\cdot b>0.5
-\]
+> a · b > 0.5
 
 This checks the angle without calculating the angle itself.
 
@@ -341,13 +286,11 @@ The light has a direction vector.
 
 The basic diffuse-lighting calculation is:
 
-\[
-brightness=\max(0,n\cdot l)
-\]
+> brightness = max(0, n · l)
 
 Where:
-- \(n\) = surface normal
-- \(l\) = light direction (as a unit vector)
+- n = surface normal
+- l = light direction (as a unit vector)
 - `max(0, ...)` prevents negative brightness.
 
 A surface facing the light directly receives maximum brightness. A surface facing away receives zero in this simplified model.
@@ -367,15 +310,11 @@ Imagine the spaceship has two thrusters.
 
 Thruster A moves it:
 
-\[
-A=(1,2)
-\]
+> A = (1,2)
 
 Thruster B moves it:
 
-\[
-B=(3,1)
-\]
+> B = (3,1)
 
 The player can control how long each thruster fires.
 
@@ -383,27 +322,25 @@ The player can control how long each thruster fires.
 
 A **linear combination** is a mixture of vectors using scalar multiplication and addition.
 
-\[
-xA+yB
-\]
+
+xA + yB
+
 
 For example, firing A for 2 seconds and B for 1 second:
 
-\[
-2A+B
-\]
 
-\[
-=2(1,2)+(3,1)
-\]
+2A + B
 
-\[
-=(2,4)+(3,1)=(5,5)
-\]
+
+= 2(1,2) + (3,1)
+
+
+= (2,4) + (3,1) = (5,5)
+
 
 The spaceship moves by 5 units right and 5 units up.
 
-The values \(x\) and \(y\) can also be fractions or negative numbers.
+The values x and y can also be fractions or negative numbers.
 
 ### Span
 
@@ -411,23 +348,17 @@ The values \(x\) and \(y\) can also be fractions or negative numbers.
 
 The **span** of a set of vectors is every vector you can create by taking their linear combinations.
 
-\[
-Span(A,B)=\{xA+yB\}
-\]
+> Span(A,B) = { xA + yB }
 
 In the example, the two thrusters point in different directions. Their combinations can reach every point in the 2D plane.
 
 But suppose B is changed to:
 
-\[
-B=(2,4)
-\]
+> B = (2,4)
 
 Notice:
 
-\[
-B=2A
-\]
+> B = 2A
 
 The second thruster points in exactly the same direction as the first.
 
@@ -441,23 +372,17 @@ Vectors are **linearly dependent** when at least one vector can be made from the
 
 In the example:
 
-\[
-A=(1,2),\quad B=(3,1)
-\]
+> A = (1,2), B = (3,1)
 
 are independent.
 
 But:
 
-\[
-A=(1,2),\quad B=(2,4)
-\]
+> A = (1,2), B = (2,4)
 
 are dependent because:
 
-\[
-B=2A
-\]
+> B = 2A
 
 **Intuition:** An independent vector contributes a new direction.
 
@@ -469,21 +394,17 @@ For a 2D plane, a basis contains two independent vectors.
 
 The standard basis is:
 
-\[
-e_1=(1,0)
-\]
+> e₁ = (1,0)
 
-\[
-e_2=(0,1)
-\]
+> e₂ = (0,1)
 
 Every 2D vector can be expressed using these two vectors.
 
 For example:
 
-\[
-(7,5)=7(1,0)+5(0,1)
-\]
+
+(7,5) = 7(1,0) + 5(0,1)
+
 
 A third vector in 2D cannot add a completely new direction: the plane already has two independent directions.
 
@@ -505,13 +426,8 @@ A **matrix** is a rectangular grid of numbers.
 
 For example:
 
-\[
-M=
-\begin{bmatrix}
-a&b\\
-c&d
-\end{bmatrix}
-\]
+> M = ⎡ a  b ⎤
+>     ⎣ c  d ⎦
 
 A matrix can describe a transformation: a rule that moves points and vectors.
 
@@ -519,29 +435,20 @@ A matrix can describe a transformation: a rule that moves points and vectors.
 
 The standard basis vectors are:
 
-\[
-e_1=(1,0),\quad e_2=(0,1)
-\]
+> e₁ = (1,0), e₂ = (0,1)
 
 Suppose a transformation sends them to:
 
-\[
-e_1\rightarrow(0,1)
-\]
+> e₁ → (0,1)
 
-\[
-e_2\rightarrow(-1,0)
-\]
+> e₂ → (−1,0)
 
 Put the resulting vectors into the matrix as columns:
 
-\[
+
 M=
-\begin{bmatrix}
-0&-1\\
-1&0
-\end{bmatrix}
-\]
+> ⎡ 0  -1 ⎤
+> ⎣ 1  0 ⎦
 
 This matrix rotates the plane 90 degrees counterclockwise.
 
@@ -551,45 +458,34 @@ This matrix rotates the plane 90 degrees counterclockwise.
 
 A matrix transforms a vector.
 
-\[
+
 M
-\begin{bmatrix}
-x\\y
-\end{bmatrix}
+> ⎡ x ⎤
+> ⎣ y ⎦
 =
-\begin{bmatrix}
-ax+by\\
-cx+dy
-\end{bmatrix}
-\]
+> ⎡ ax+by ⎤
+> ⎣ cx+dy ⎦
 
 Example:
 
-\[
+
 M=
-\begin{bmatrix}
-0&-1\\
-1&0
-\end{bmatrix}
-\]
+> ⎡ 0  -1 ⎤
+> ⎣ 1  0 ⎦
 
 and:
 
-\[
-v=\begin{bmatrix}2\\0\end{bmatrix}
-\]
+> v=⎡ 2 ⎤
+>   ⎣ 0 ⎦
 
 Then:
 
-\[
-Mv=
-\begin{bmatrix}
-0(2)+(-1)(0)\\
-1(2)+0(0)
-\end{bmatrix}
+> Mv=
+> ⎡ 02+(-1)0 ⎤
+> ⎣ 12+00 ⎦
 =
-\begin{bmatrix}0\\2\end{bmatrix}
-\]
+> ⎡ 0 ⎤
+> ⎣ 2 ⎦
 
 The point moves from 2 units right to 2 units up.
 
@@ -597,47 +493,32 @@ The point moves from 2 units right to 2 units up.
 
 **Scaling:**
 
-\[
-\begin{bmatrix}
-2&0\\
-0&2
-\end{bmatrix}
-\]
+> ⎡ 2  0 ⎤
+> ⎣ 0  2 ⎦
 
 Doubles both dimensions.
 
 **Horizontal reflection:**
 
-\[
-\begin{bmatrix}
--1&0\\
-0&1
-\end{bmatrix}
-\]
+> ⎡ -1  0 ⎤
+> ⎣ 0   1 ⎦
 
 Flips the horizontal direction.
 
 **Rotation:**
 
-\[
-R(\theta)=
-\begin{bmatrix}
-\cos\theta&-\sin\theta\\
-\sin\theta&\cos\theta
-\end{bmatrix}
-\]
+> Rθ=
+> ⎡ cosθ  -sinθ ⎤
+> ⎣ sinθ  cosθ ⎦
 
-Rotates every point by angle \(\theta\).
+Rotates every point by angle θ.
 
 For 30 degrees:
 
-\[
-R(30^\circ)=
-\begin{bmatrix}
-0.866&-0.5\\
-0.5&0.866
-\end{bmatrix}
-\]
+
+R(30^circ)=
+> ⎡ 0.866  -0.5 ⎤
+> ⎣ 0.5    0.866 ⎦
 
 ### Linear transformations
 
@@ -672,37 +553,25 @@ This is **matrix multiplication**.
 
 Suppose the rotation matrix is:
 
-\[
+
 R=
-\begin{bmatrix}
-0&-1\\
-1&0
-\end{bmatrix}
-\]
+> ⎡ 0  -1 ⎤
+> ⎣ 1  0 ⎦
 
 The zoom matrix is:
 
-\[
+
 S=
-\begin{bmatrix}
-0.5&0\\
-0&0.5
-\end{bmatrix}
-\]
+> ⎡ 0.5  0 ⎤
+> ⎣ 0    0.5 ⎦
 
 To rotate first and zoom second:
 
-\[
-M=SR
-\]
+> M = SR
 
-\[
 M=
-\begin{bmatrix}
-0&-0.5\\
-0.5&0
-\end{bmatrix}
-\]
+> ⎡ 0    -0.5 ⎤
+> ⎣ 0.5  0 ⎦
 
 Now one multiplication performs both operations.
 
@@ -710,21 +579,21 @@ Now one multiplication performs both operations.
 
 In general:
 
-\[
-AB\neq BA
-\]
+
+AB≠ BA
+
 
 Matrix multiplication is not commutative.
 
 The matrix nearest to the vector acts first:
 
-\[
+
 ABv
-\]
+
 
 means:
-1. Apply \(B\) to \(v\).
-2. Apply \(A\) to the result.
+1. Apply B to v.
+2. Apply A to the result.
 
 This is especially important in:
 - Camera systems
@@ -738,21 +607,17 @@ A camera can move the world relative to the camera by subtracting the camera pos
 
 If:
 
-\[
-Enemy=(12,7)
-\]
+> Enemy = (12,7)
 
 and:
 
-\[
-Camera=(10,4)
-\]
+> Camera = (10,4)
 
 then the enemy relative to the camera is:
 
-\[
-(12,7)-(10,4)=(2,3)
-\]
+
+(12,7) − (10,4) = (2,3)
+
 
 Then the camera rotates and zooms the result.
 
@@ -768,19 +633,12 @@ The **determinant** is a single number calculated from a square matrix.
 
 For a 2×2 matrix:
 
-\[
-M=
-\begin{bmatrix}
-a&b\\
-c&d
-\end{bmatrix}
-\]
+> M = ⎡ a  b ⎤
+>     ⎣ c  d ⎦
 
 the determinant is:
 
-\[
-\boxed{\det(M)=ad-bc}
-\]
+> detM=ad-bc
 
 ### What does it tell us?
 
@@ -790,19 +648,16 @@ The determinant tells us how a transformation changes area.
 
 For example:
 
-\[
+
 M=
-\begin{bmatrix}
-2&0\\
-0&0.5
-\end{bmatrix}
-\]
+> ⎡ 2  0 ⎤
+> ⎣ 0  0.5 ⎦
 
 Then:
 
-\[
-\det(M)=2(0.5)-0=1
-\]
+
+detM=20.5-0=1
+
 
 The shape becomes twice as wide and half as tall.
 
@@ -812,49 +667,35 @@ Its area remains unchanged.
 
 **Zoom by 0.5 in both directions:**
 
-\[
-M=
-\begin{bmatrix}
-0.5&0\\
-0&0.5
-\end{bmatrix}
-\]
 
-\[
-\det(M)=0.25
-\]
+M=
+> ⎡ 0.5  0 ⎤
+> ⎣ 0    0.5 ⎦
+
+detM=0.25
+
 
 Every area becomes one quarter of its original size.
 
 **Reflection:**
 
-\[
-M=
-\begin{bmatrix}
--1&0\\
-0&1
-\end{bmatrix}
-\]
 
-\[
-\det(M)=-1
-\]
+M=
+> ⎡ -1  0 ⎤
+> ⎣ 0   1 ⎦
+
+> detM=-1
 
 The area stays the same size, but the orientation flips.
 
 **Flattening:**
 
-\[
-M=
-\begin{bmatrix}
-1&0\\
-0&0
-\end{bmatrix}
-\]
 
-\[
-\det(M)=0
-\]
+M=
+> ⎡ 1  0 ⎤
+> ⎣ 0  0 ⎦
+
+> detM=0
 
 The vertical direction disappears. The plane is flattened into a line.
 
@@ -883,114 +724,95 @@ Example (docking problem): two thrusters must combine to reach a target.
 
 Thruster A:
 
-\[
-A=(1,2)
-\]
+> A = (1,2)
 
 Thruster B:
 
-\[
-B=(3,1)
-\]
+> B = (3,1)
 
 Target:
 
-\[
-P=(7,5)
-\]
+> P = (7,5)
 
 We want to find how long to fire each thruster.
 
 Let:
-- \(x\) = firing time for A.
-- \(y\) = firing time for B.
+- x = firing time for A.
+- y = firing time for B.
 
 The equations are:
 
-\[
-x+3y=7
-\]
 
-\[
-2x+y=5
-\]
+x + 3y = 7
+
+
+2x + y = 5
+
 
 ### Matrix form
 
 These equations can be written as:
 
-\[
-\begin{bmatrix}
-1&3\\
-2&1
-\end{bmatrix}
-\begin{bmatrix}
-x\\y
-\end{bmatrix}
+> ⎡ 1  3 ⎤
+> ⎣ 2  1 ⎦
+> ⎡ x ⎤
+> ⎣ y ⎦
 =
-\begin{bmatrix}
-7\\5
-\end{bmatrix}
-\]
+> ⎡ 7 ⎤
+> ⎣ 5 ⎦
 
 In general:
 
-\[
-\boxed{AX=B}
-\]
+> AX = B
 
 Where:
-- \(A\) = coefficient matrix.
-- \(X\) = unknown variables.
-- \(B\) = target values.
+- A = coefficient matrix.
+- X = unknown variables.
+- B = target values.
 
 ### Solving using elimination
 
 Start with:
 
-\[
-x+3y=7
-\]
 
-\[
-2x+y=5
-\]
+x + 3y = 7
+
+
+2x + y = 5
+
 
 Double the first equation:
 
-\[
-2x+6y=14
-\]
+
+2x + 6y = 14
+
 
 Subtract the second equation:
 
-\[
-(2x+6y)-(2x+y)=14-5
-\]
 
-\[
-5y=9
-\]
+(2x + 6y) − (2x + y) = 14 − 5
 
-\[
-y=1.8
-\]
+
+5y = 9
+
+
+y = 1.8
+
 
 Substitute into the first equation:
 
-\[
-x+3(1.8)=7
-\]
 
-\[
-x=1.6
-\]
+x+31.8=7
+
+
+x = 1.6
+
 
 The solution is:
 
-\[
-\boxed{x=1.6,\quad y=1.8}
-\]
+
+x = 1.6, y = 1.8
+
 
 The two thrusters reach the target exactly.
 
@@ -1002,25 +824,21 @@ Instead of working with equations individually, we organize their coefficients i
 
 The augmented matrix is:
 
-\[
-\left[
-\begin{array}{cc|c}
-1&3&7\\
-2&1&5
-\end{array}
-\right]
-\]
+
+[
+> ⎡ 1  3  7 ⎤
+> ⎣ 2  1  5 ⎦
+]
+
 
 Subtract twice the first row from the second:
 
-\[
-\left[
-\begin{array}{cc|c}
-1&3&7\\
-0&-5&-9
-\end{array}
-\right]
-\]
+
+[
+> ⎡ 1  3   7 ⎤
+> ⎣ 0  -5  -9 ⎦
+]
+
 
 Now solve from the bottom upward.
 
@@ -1036,25 +854,18 @@ An **inverse matrix** reverses the transformation performed by another matrix.
 
 If:
 
-\[
-AB=I
-\]
+> AB = I
 
-then \(B\) is the inverse of \(A\), written:
+then B is the inverse of A, written:
 
-\[
-B=A^{-1}
-\]
+> B = A⁻¹
 
-The matrix \(I\) is the **identity matrix**:
+The matrix I is the **identity matrix**:
 
-\[
+
 I=
-\begin{bmatrix}
-1&0\\
-0&1
-\end{bmatrix}
-\]
+> ⎡ 1  0 ⎤
+> ⎣ 0  1 ⎦
 
 It leaves every vector unchanged.
 
@@ -1080,66 +891,47 @@ The reverse operation must happen in reverse order.
 
 For:
 
-\[
+
 A=
-\begin{bmatrix}
-a&b\\
-c&d
-\end{bmatrix}
-\]
+> ⎡ a  b ⎤
+> ⎣ c  d ⎦
 
 the inverse is:
 
-\[
-\boxed{
-A^{-1}=
-\frac{1}{ad-bc}
-\begin{bmatrix}
-d&-b\\
--c&a
-\end{bmatrix}
-}
-\]
+
+A-1=
+1/(ad-bc)
+> ⎡ d   -b ⎤
+> ⎣ -c  a ⎦
 
 Notice that:
 
-\[
-ad-bc=\det(A)
-\]
+
+ad-bc=detA
+
 
 So the inverse requires dividing by the determinant.
 
 ### Example
 
-\[
+
 A=
-\begin{bmatrix}
-2&0\\
-0&2
-\end{bmatrix}
-\]
+> ⎡ 2  0 ⎤
+> ⎣ 0  2 ⎦
 
 Its determinant is:
 
-\[
-\det(A)=4
-\]
+> detA=4
 
 Its inverse is:
 
-\[
-A^{-1}=
-\frac14
-\begin{bmatrix}
-2&0\\
-0&2
-\end{bmatrix}
+> A⁻¹ =
+frac14
+> ⎡ 2  0 ⎤
+> ⎣ 0  2 ⎦
 =
-\begin{bmatrix}
-0.5&0\\
-0&0.5
-\end{bmatrix}
-\]
+> ⎡ 0.5  0 ⎤
+> ⎣ 0    0.5 ⎦
 
 The original matrix doubles the size. The inverse halves it.
 
@@ -1147,15 +939,11 @@ The original matrix doubles the size. The inverse halves it.
 
 If:
 
-\[
-M=AB
-\]
+> M = AB
 
 then:
 
-\[
-\boxed{M^{-1}=B^{-1}A^{-1}}
-\]
+> M^-1=B⁻¹A⁻¹
 
 The order reverses.
 
@@ -1169,27 +957,19 @@ This is essential when reversing:
 
 We have:
 
-\[
-AX=B
-\]
+> AX = B
 
-Multiply both sides by \(A^{-1}\):
+Multiply both sides by A⁻¹:
 
-\[
-A^{-1}AX=A^{-1}B
-\]
+> A⁻¹AX = A⁻¹B
 
 Since:
 
-\[
-A^{-1}A=I
-\]
+> A⁻¹A = I
 
 we get:
 
-\[
-\boxed{X=A^{-1}B}
-\]
+> X=A-1B
 
 This gives another way to solve the docking problem.
 
@@ -1209,63 +989,45 @@ For a 2D transformation:
 
 ### Example: normal 2D transformation
 
-\[
+
 A=
-\begin{bmatrix}
-1&0\\
-0&1
-\end{bmatrix}
-\]
+> ⎡ 1  0 ⎤
+> ⎣ 0  1 ⎦
 
 Both directions survive.
 
-\[
-rank(A)=2
-\]
+> rankA=2
 
 ### Example: flattening
 
-\[
+
 A=
-\begin{bmatrix}
-1&0\\
-0&0
-\end{bmatrix}
-\]
+> ⎡ 1  0 ⎤
+> ⎣ 0  0 ⎦
 
 The vertical direction disappears.
 
 Every point becomes:
 
-\[
-(x,y)\rightarrow(x,0)
-\]
+> (x,y) → (x,0)
 
 Only one direction survives.
 
-\[
-rank(A)=1
-\]
+> rankA=1
 
 ### Example: everything becomes one point
 
-\[
+
 A=
-\begin{bmatrix}
-0&0\\
-0&0
-\end{bmatrix}
-\]
+> ⎡ 0  0 ⎤
+> ⎣ 0  0 ⎦
 
 Everything becomes:
 
-\[
-(0,0)
-\]
 
-\[
-rank(A)=0
-\]
+(0,0)
+
+> rankA=0
 
 ### Rank and determinant
 
@@ -1289,13 +1051,10 @@ The rank equals the number of independent columns (or rows) in a matrix.
 
 For example:
 
-\[
+
 A=
-\begin{bmatrix}
-1&2\\
-2&4
-\end{bmatrix}
-\]
+> ⎡ 1  2 ⎤
+> ⎣ 2  4 ⎦
 
 The second column is twice the first.
 
@@ -1303,9 +1062,7 @@ The columns are dependent.
 
 Only one independent direction exists:
 
-\[
-rank(A)=1
-\]
+> rankA=1
 
 ### Why does rank matter?
 
@@ -1313,21 +1070,21 @@ A flattened screen (rank 1) loses information.
 
 Two different enemy positions:
 
-\[
+
 (-1.5,1)
-\]
+
 
 and:
 
-\[
+
 (-1.5,-2)
-\]
+
 
 both become:
 
-\[
+
 (-1.5,0)
-\]
+
 
 After flattening, the game cannot know which original position produced the clicked screen point.
 
@@ -1357,35 +1114,24 @@ Every frame, the camera updates both values.
 
 The camera state can be represented as:
 
-\[
+
 X=
-\begin{bmatrix}
-offset\\
-velocity
-\end{bmatrix}
-\]
+> ⎡ offset ⎤
+> ⎣ velocity ⎦
 
 The update becomes:
 
-\[
-X_{new}=MX
-\]
+> Xnew=MX
 
 After several frames:
 
-\[
-X_1=MX_0
-\]
+> X₁ = M X₀
 
-\[
-X_2=M(MX_0)=M^2X_0
-\]
+> X₂ = M(MX₀) = M²X₀
 
-After \(n\) frames:
+After n frames:
 
-\[
-\boxed{X_n=M^nX_0}
-\]
+> Xₙ = MⁿX₀
 
 The question is: will the camera settle, or will it move farther and farther away?
 
@@ -1401,14 +1147,12 @@ The matrix can stretch it, shrink it, or reverse its direction, but it stays on 
 
 Mathematically:
 
-\[
-\boxed{Mv=\lambda v}
-\]
+> Mv=λ v
 
 Where:
-- \(M\) = matrix.
-- \(v\) = eigenvector.
-- \(\lambda\) = eigenvalue.
+- M = matrix.
+- v = eigenvector.
+- λ = eigenvalue.
 
 ### Intuition
 
@@ -1426,20 +1170,18 @@ Those special arrows are eigenvectors.
 
 An **eigenvalue** tells us how much its corresponding eigenvector is scaled.
 
-\[
-Mv=\lambda v
-\]
+> Mv=λ v
 
 Examples:
 
 | Eigenvalue | Effect |
 |---|---|
-| \(2\) | Doubles the vector |
-| \(0.5\) | Halves the vector |
-| \(1\) | Leaves it unchanged |
-| \(-1\) | Reverses direction without changing length |
-| \(-2\) | Reverses direction and doubles length |
-| \(0\) | Sends the vector to zero |
+| 2 | Doubles the vector |
+| 0.5 | Halves the vector |
+| 1 | Leaves it unchanged |
+| -1 | Reverses direction without changing length |
+| -2 | Reverses direction and doubles length |
+| 0 | Sends the vector to zero |
 
 Eigenvalues are especially useful when a matrix is applied repeatedly.
 
@@ -1447,21 +1189,15 @@ Eigenvalues are especially useful when a matrix is applied repeatedly.
 
 If:
 
-\[
-Mv=\lambda v
-\]
+> Mv=λ v
 
 then:
 
-\[
-M^2v=\lambda^2v
-\]
+> M²v = λ²v
 
 and:
 
-\[
-M^nv=\lambda^nv
-\]
+> Mⁿv = λⁿv
 
 So we can predict what happens after many frames without performing every matrix multiplication individually.
 
@@ -1471,29 +1207,21 @@ So we can predict what happens after many frames without performing every matrix
 
 Start with:
 
-\[
-Mv=\lambda v
-\]
+> Mv=λ v
 
 Move everything to one side:
 
-\[
-Mv-\lambda v=0
-\]
+> Mv-λ v=0
 
-Use the identity matrix \(I\):
+Use the identity matrix I:
 
-\[
-(M-\lambda I)v=0
-\]
+> (M-λ I)v=0
 
 For a nonzero eigenvector to exist, the matrix must be singular.
 
 Therefore:
 
-\[
-\boxed{\det(M-\lambda I)=0}
-\]
+> det(M-λ I)=0
 
 This equation is called the **characteristic equation**.
 
@@ -1503,35 +1231,24 @@ Solving it gives the eigenvalues.
 
 The camera's update matrix is:
 
-\[
+
 M=
-\begin{bmatrix}
-0.9&0.4\\
--0.1&0.4
-\end{bmatrix}
-\]
+> ⎡ 0.9   0.4 ⎤
+> ⎣ -0.1  0.4 ⎦
 
 The characteristic equation is:
 
-\[
-\det(M-\lambda I)=0
-\]
+> det(M-λ I)=0
 
-\[
-\lambda^2-1.3\lambda+0.4=0
-\]
+> λ² − 1.3λ + 0.4 = 0
 
 Factor it:
 
-\[
-(\lambda-0.8)(\lambda-0.5)=0
-\]
+> (λ − 0.8)(λ − 0.5) = 0
 
 Therefore:
 
-\[
-\boxed{\lambda_1=0.8,\quad\lambda_2=0.5}
-\]
+> λ₁ = 0.8,  λ₂ = 0.5
 
 Both eigenvalues have an absolute value smaller than one.
 
@@ -1543,27 +1260,19 @@ The camera settles.
 
 After finding an eigenvalue, substitute it into:
 
-\[
-(M-\lambda I)v=0
-\]
+> (M-λ I)v=0
 
-For \(\lambda=0.8\), an eigenvector is:
+> For λ=0.8, an eigenvector is:
 
-\[
-v_1=
-\begin{bmatrix}
-4\\-1
-\end{bmatrix}
-\]
+> v₁=
+> ⎡ 4 ⎤
+> ⎣ -1 ⎦
 
-For \(\lambda=0.5\):
+> For λ=0.5:
 
-\[
-v_2=
-\begin{bmatrix}
-1\\-1
-\end{bmatrix}
-\]
+> v₂=
+> ⎡ 1 ⎤
+> ⎣ -1 ⎦
 
 These are the special directions that the camera's update matrix does not rotate.
 
@@ -1579,9 +1288,9 @@ The key is the absolute value of each eigenvalue.
 
 ### Case 1: All eigenvalues have absolute value below 1
 
-\[
-|\lambda|<1
-\]
+
+|λ| < 1
+
 
 The corresponding components shrink over time.
 
@@ -1589,9 +1298,8 @@ The system settles.
 
 ### Case 2: At least one eigenvalue has absolute value greater than 1
 
-\[
-|\lambda|>1
-\]
+
+|λ| > 1
 
 The corresponding component grows over time.
 
@@ -1599,9 +1307,9 @@ The system becomes unstable.
 
 ### Case 3: An eigenvalue has absolute value equal to 1
 
-\[
-|\lambda|=1
-\]
+
+|λ| = 1
+
 
 That component does not decay.
 
@@ -1613,9 +1321,7 @@ A negative eigenvalue also reverses direction on each application.
 
 For example:
 
-\[
-\lambda=-1.2
-\]
+> λ = −1.2
 
 The component changes sides every frame and grows by 20%.
 
@@ -1625,23 +1331,17 @@ This produces an increasingly large oscillation.
 
 The **spectral radius** is the largest absolute value among a matrix's eigenvalues.
 
-\[
-\rho(M)=\max_i|\lambda_i|
-\]
+> ρM=maxᵢ|λᵢ|
 
 For a discrete-time system, if:
 
-\[
-\rho(M)<1
-\]
+> ρM<1
 
 the system's state approaches zero under repeated application.
 
 If:
 
-\[
-\rho(M)>1
-\]
+> ρM>1
 
 the system is unstable.
 
@@ -1657,18 +1357,14 @@ But if the two eigenvectors form a basis, we can express the starting state as a
 
 Example:
 
-\[
-X_0=
+> X₀=
 -100
-\begin{bmatrix}
-4\\-1
-\end{bmatrix}
+> ⎡ 4 ⎤
+> ⎣ -1 ⎦
 +
 100
-\begin{bmatrix}
-1\\-1
-\end{bmatrix}
-\]
+> ⎡ 1 ⎤
+> ⎣ -1 ⎦
 
 Instead of tracking the original offset and velocity directly, we can track the coefficients of the two eigenvectors.
 
@@ -1735,109 +1431,74 @@ The exact stiffness thresholds are specific to the update equations and paramete
 
 Magnitude:
 
-\[
-\|v\|=\sqrt{x^2+y^2}
-\]
+> ‖v‖ = √(x² + y²)
 
 Unit vector:
 
-\[
-\hat{v}=\frac{v}{\|v\|}
-\]
+> v̂ = v / ‖v‖
 
 Vector addition:
 
-\[
-(a_x,a_y)+(b_x,b_y)
-=(a_x+b_x,a_y+b_y)
-\]
+
+(aₓ,aᵧ)+(bₓ,bᵧ)
+> =(aₓ+bₓ,aᵧ+bᵧ)
 
 ### Dot product
 
-\[
-a\cdot b=a_xb_x+a_yb_y
-\]
+> a · b = aₓbₓ + aᵧbᵧ
 
-\[
-a\cdot b=\|a\|\|b\|\cos\theta
-\]
+> a· b=‖a‖‖b‖cosθ
 
 ### Matrices
 
 Matrix-vector multiplication:
 
-\[
-\begin{bmatrix}
-a&b\\c&d
-\end{bmatrix}
-\begin{bmatrix}
-x\\y
-\end{bmatrix}
+> ⎡ a  b ⎤
+> ⎣ c  d ⎦
+> ⎡ x ⎤
+> ⎣ y ⎦
 =
-\begin{bmatrix}
-ax+by\\cx+dy
-\end{bmatrix}
-\]
+> ⎡ ax+by ⎤
+> ⎣ cx+dy ⎦
 
 Rotation:
 
-\[
-R(\theta)=
-\begin{bmatrix}
-\cos\theta&-\sin\theta\\
-\sin\theta&\cos\theta
-\end{bmatrix}
-\]
+> Rθ=
+> ⎡ cosθ  -sinθ ⎤
+> ⎣ sinθ  cosθ ⎦
 
 ### Determinant
 
-\[
-\det(A)=ad-bc
-\]
+> detA=ad-bc
 
 ### Linear systems
 
-\[
-AX=B
-\]
+> AX = B
 
-\[
-X=A^{-1}B
-\]
+> X = A⁻¹B
 
 ### Inverse
 
-\[
-A^{-1}=
-\frac{1}{ad-bc}
-\begin{bmatrix}
-d&-b\\-c&a
-\end{bmatrix}
-\]
+> A⁻¹ =
+1/(ad-bc)
+> ⎡ d   -b ⎤
+> ⎣ -c  a ⎦
 
 ### Eigenvectors and eigenvalues
 
-\[
-Av=\lambda v
-\]
+> Av=λ v
 
 Characteristic equation:
 
-\[
-\det(A-\lambda I)=0
-\]
+> det(A-λ I)=0
 
 Repeated transformation:
 
-\[
-A^nv=\lambda^nv
-\]
+> Aⁿv = λⁿv
 
 Spectral radius:
 
-\[
-\rho(A)=\max_i|\lambda_i|
-\]
+> ρA=maxᵢ|λᵢ|
 
 ---
 
@@ -1856,20 +1517,7 @@ These concepts extend to 3D:
 
 ---
 
-# 21. Math rendering check
-
-These examples verify the math-rendering pipeline (inline `\( ... \)` and block `\[ ... \]`):
-
-Inline: \(v=(12,5)\)
-
-Block:
-\[
-\|v\|=\sqrt{12^2+5^2}=13
-\]
-
----
-
-# 22. Main takeaway
+# 21. Main takeaway
 
 Linear algebra is not just a collection of formulas.
 
