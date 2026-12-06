@@ -1,6 +1,6 @@
 # Rate Limiting Algorithms — Complete Knowledge Notes
 
-**Source:** "Five Rate Limiting Algorithms ~ Key Concepts in System Design" (ByteByteGo, YouTube)
+**Source:** "Five Rate Limiting Algorithms ~ Key Concepts in System Design"
 **Video:** https://www.youtube.com/watch?v=mQCJJqUfn9Y
 **Topic:** Rate limiting for system stability and traffic control
 
