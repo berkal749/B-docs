@@ -1,7 +1,7 @@
 # Caching Basics — Complete Knowledge Notes
 
 **Source:** "Caching in System Design Interviews w/ Meta Staff Engineer" (Hello Interview / Evan)
-**Video:** https://www.youtube.com/watch?v=JRLVYf4x5qI *(title from attached transcript metadata; use the channel/video you provided if the ID differs)*
+**Video:** https://www.youtube.com/watch?v=1NngTUYPdpI
 **Topic:** Caching fundamentals for system design
 
 ---
