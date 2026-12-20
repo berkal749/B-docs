@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "files": {
+    "cloud/amazon-s3.md": "ef6f0c6cbfbb5379b88ffd5fc743b117eb5da70d93e4e45874ffbd604a33fc4f",
+    "cloud/hybrid_cloud.md": "855fecea1e307ab1061e904cc48bc660c9f418663c4528009b456fb09dcf9ed1",
+    "databases/uuid-random-vs-sequential.md": "c839f5f26b3eec573dac9ae52d9de777e8c73060c91aa7b48051a092db325907",
+    "desing-pattern/1)-Solid.md": "a60a7fc07c5689197b008b276e13a47ce350fa6fa9373b4826e7dcc47145f19f",
+    "desing-pattern/2)-design-patterns.md": "8608c128b79fdcd7b7d1570e3256a4eeab0acdf6e7428c343f6e725340dc0678",
+    "desing-pattern/3)-categories/Structrual/3-1)Structural-pattrens.md": "6719ddcff783473ebec6e0bb3159e366b0acc239aac1723e5e60c04f90f2f3ab",
+    "desing-pattern/3)-categories/Structrual/3-2)-Adapter.md": "e8111607b24dd562311ba64674368984d1db28707b9aeff0b9210b94d3b708e9",
+    "desing-pattern/3)-categories/Structrual/3-3)-the-Bridge.md": "5fc012efdbcf3a89a95170543e7dc61ea6c509e0e64c3663cde213000d9cd09d",
+    "math/linear-algebra.md": "d8370e87a655e2732118cdf451ddbd05f162b6fd4b7e7f4183b462b03395725d",
+    "system-design/caching-basics.md": "cf19b432fc842267ce60360de34cfcc3d18934da5af152890a4a419b056fea2d",
+    "system-design/rate-limiting-algorithms.md": "14980b9cb5101ad3e88cfc21b7dc4a71ef65a798ee86f614ebcd0209f2d17e0b"
+  }
+}

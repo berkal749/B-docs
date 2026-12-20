@@ -1,0 +1,28 @@
+name: Build Anki Deck
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "flashcards/cards/**"
+      - "flashcards/build_anki.py"
+      - "**/*.svg"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Validate flashcards
+        run: python3 flashcards/build_anki.py --check
+      - name: Build b-docs.apkg
+        run: uv run flashcards/build_anki.py
+      - name: Upload Anki package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: b-docs-anki
+          path: |
+            flashcards/dist/b-docs.apkg
+            flashcards/dist/b-docs.tsv
