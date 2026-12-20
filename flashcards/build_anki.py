@@ -9,9 +9,10 @@
 
 Usage:
     uv run flashcards/build_anki.py                 # validate + build dist/b-docs.apkg & .tsv
-    uv run flashcards/build_anki.py --check         # validate cards without writing outputs
-    uv run flashcards/build_anki.py --diff-state    # show new/changed/removed .md files vs state.json
-    uv run flashcards/build_anki.py --update-state  # refresh flashcards/state.json hashes
+    uv run flashcards/build_anki.py --sync-ankiconnect  # also auto-import into Anki Desktop via AnkiConnect
+    uv run flashcards/build_anki.py --check             # validate cards without writing outputs
+    uv run flashcards/build_anki.py --diff-state        # show new/changed/removed .md files vs state.json
+    uv run flashcards/build_anki.py --update-state      # refresh flashcards/state.json hashes
 """
 
 from __future__ import annotations
@@ -26,6 +27,8 @@ import re
 import shutil
 import sys
 import tempfile
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -468,11 +471,49 @@ def build_outputs(cards: list[dict[str, Any]]) -> tuple[Path, Path, int]:
     return apkg_path, tsv_path, len(media_map)
 
 
+def ankiconnect_call(action: str, url: str = "http://127.0.0.1:8765", **params: Any) -> Any:
+    payload = json.dumps({"action": action, "version": 6, "params": params}).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    if data.get("error"):
+        raise RuntimeError(f"AnkiConnect error on '{action}': {data['error']}")
+    return data.get("result")
+
+
+def sync_ankiconnect(apkg_path: Path, url: str = "http://127.0.0.1:8765") -> bool:
+    """Import b-docs.apkg into a running Anki Desktop instance with AnkiConnect."""
+    try:
+        ankiconnect_call("version", url=url)
+    except (urllib.error.URLError, TimeoutError, OSError):
+        print("AnkiConnect not reachable at 127.0.0.1:8765 (Anki Desktop closed or add-on missing); skipped auto-import.")
+        return False
+
+    ankiconnect_call("importPackage", url=url, path=str(apkg_path.resolve()))
+    print(f"AnkiConnect: imported {apkg_path.relative_to(REPO_ROOT)}")
+    try:
+        ankiconnect_call("sync", url=url)
+        print("AnkiConnect: triggered AnkiWeb sync.")
+    except Exception as exc:
+        print(f"AnkiConnect: import succeeded, AnkiWeb sync skipped ({exc}).")
+    return True
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build B-docs Anki package (.apkg)")
     parser.add_argument("--check", action="store_true", help="Validate cards without writing outputs")
     parser.add_argument("--diff-state", action="store_true", help="Show changed .md files vs state.json")
     parser.add_argument("--update-state", action="store_true", help="Update state.json SHA-256 hashes")
+    parser.add_argument(
+        "--sync-ankiconnect",
+        action="store_true",
+        help="After building, import b-docs.apkg into Anki Desktop via AnkiConnect (if running)",
+    )
     args = parser.parse_args(argv)
 
     if args.diff_state:
@@ -501,6 +542,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  - {deck}: {count}")
     print(f"  APKG: {apkg_path.relative_to(REPO_ROOT)} ({apkg_path.stat().st_size:,} bytes)")
     print(f"  TSV:  {tsv_path.relative_to(REPO_ROOT)} ({tsv_path.stat().st_size:,} bytes)")
+    if args.sync_ankiconnect:
+        sync_ankiconnect(apkg_path)
     return 0
 
 

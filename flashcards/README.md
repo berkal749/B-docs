@@ -45,9 +45,18 @@ python3 flashcards/build_anki.py --check
 # Rebuild dist/b-docs.apkg and dist/b-docs.tsv
 uv run flashcards/build_anki.py
 
+# Rebuild AND auto-import into running Anki Desktop via AnkiConnect + trigger AnkiWeb sync
+uv run flashcards/build_anki.py --sync-ankiconnect
+
 # Update state.json after processing new/changed notes
 python3 flashcards/build_anki.py --update-state
 ```
+
+## Optional: Zero-click laptop imports (AnkiConnect)
+
+1. In Anki Desktop: **Tools → Add-ons → Get Add-ons…** and enter code **`2055492159`**.
+2. Restart Anki Desktop.
+3. Whenever the daily 8 PM task runs while Anki Desktop is open, `--sync-ankiconnect` automatically imports updated `b-docs.apkg` (preserving all FSRS history) and triggers an AnkiWeb sync to your phone.
 
 ## Card quality rules
 
